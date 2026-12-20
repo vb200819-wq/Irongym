@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iron Gym</title>
+<style>
+:root{--a:#ff6b1a;--b:#ffc933;--bg:#14161f;--card:#1e2230;--tx:#f4f4f8}
+[data-t=volt]{--a:#8a5cff;--b:#00e0ff;--bg:#12122a;--card:#1d1d3d}
+[data-t=lime]{--a:#2fd66b;--b:#d6f23a;--bg:#0f1f1a;--card:#17302a}
+[data-t=rose]{--a:#ff3d7f;--b:#ff9a5c;--bg:#24121c;--card:#361a29}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Trebuchet MS",system-ui,sans-serif;background:var(--bg);color:var(--tx);transition:background .6s;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 10%,var(--a),transparent 40%),radial-gradient(circle at 85% 70%,var(--b),transparent 35%);opacity:.18;animation:drift 12s ease-in-out infinite alternate;z-index:-1}
+@keyframes drift{to{transform:scale(1.2) translate(-3%,3%)}}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;flex-wrap:wrap;gap:10px}
+.logo{font:900 1.6rem "Arial Black",sans-serif;letter-spacing:1px}
+.logo span{color:var(--a)}
+.dots button{width:26px;height:26px;border-radius:50%;border:2px solid #fff8;margin-left:8px;cursor:pointer;transition:transform .2s}
+.dots button:hover{transform:scale(1.25)}
+.hero{text-align:center;padding:9vh 5vw 6vh}
+.hero h1{font:900 clamp(3rem,12vw,8rem)/.95 "Arial Black",sans-serif;background:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.hero p{margin:18px auto 26px;max-width:34ch;font-size:1.15rem;opacity:.85}
+.bell{font-size:3rem;display:inline-block;animation:lift 1.6s ease-in-out infinite}
+@keyframes lift{50%{transform:translateY(-14px) rotate(-8deg)}}
+.btn{display:inline-block;padding:14px 30px;border-radius:50px;background:linear-gradient(90deg,var(--a),var(--b));color:#111;font-weight:800;text-decoration:none;box-shadow:0 0 0 0 var(--a);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 18px #0000}}
+.strip{background:var(--a);color:#111;font-weight:800;overflow:hidden;white-space:nowrap;padding:10px 0;transform:rotate(-1.5deg);margin:20px -2vw}
+.strip div{display:inline-block;animation:run 18s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+.stats{display:flex;justify-content:center;gap:5vw;padding:40px 5vw;flex-wrap:wrap;text-align:center}
+.stats b{display:block;font:900 2.8rem "Arial Black",sans-serif;color:var(--b)}
+h2{text-align:center;font:900 2rem "Arial Black",sans-serif;margin:30px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;padding:0 5vw 40px;max-width:1100px;margin:auto}
+.card{background:var(--card);border-radius:18px;padding:26px;border-top:4px solid var(--a);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 14px 30px #0008,0 0 24px var(--a)}
+.card i{font-style:normal;font-size:2.2rem}
+.card h3{margin:10px 0 6px}
+.card p{opacity:.8;line-height:1.5}
+.price{font:900 1.8rem "Arial Black",sans-serif;color:var(--b);margin-top:12px}
+.hot{border-top-color:var(--b);transform:scale(1.04)}
+footer{text-align:center;padding:40px 5vw;opacity:.8}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">IRON<span>GYM</span></div>
+<div class="dots" aria-label="Choose theme">
+<button style="background:#ff6b1a" data-t="" title="Forge"></button><button style="background:#8a5cff" data-t="volt" title="Volt"></button><button style="background:#2fd66b" data-t="lime" title="Lime"></button><button style="background:#ff3d7f" data-t="rose" title="Rose"></button>
+</div>
+</header>
+<section class="hero">
+<span class="bell">🏋️</span>
+<h1>IRON GYM</h1>
+<p>உடலை உருக்காக்கு. Build strength, burn fat, and train with people who push you.</p>
+<a class="btn" href="#plans">Join today</a>
+</section>
+<div class="strip"><div>STRENGTH ★ CARDIO ★ CROSSFIT ★ YOGA ★ ZUMBA ★ PERSONAL TRAINING ★ STRENGTH ★ CARDIO ★ CROSSFIT ★ YOGA ★ ZUMBA ★ PERSONAL TRAINING ★ </div></div>
+<section class="stats">
+<div><b data-n="500">0</b>Members</div>
+<div><b data-n="12">0</b>Trainers</div>
+<div><b data-n="60">0</b>Machines</div>
+</section>
+<h2>What we offer</h2>
+<section class="grid">
+<div class="card"><i>💪</i><h3>Strength</h3><p>Free weights, racks and machines for every level.</p></div>
+<div class="card"><i>🔥</i><h3>Cardio</h3><p>Treadmills, cycles and HIIT classes that keep you moving.</p></div>
+<div class="card"><i>🧘</i><h3>Yoga</h3><p>Morning sessions for flexibility, focus and recovery.</p></div>
+<div class="card"><i>🎯</i><h3>Personal training</h3><p>A plan built around your goal, with a trainer beside you.</p></div>
+</section>
+<h2 id="plans">Membership plans</h2>
+<section class="grid">
+<div class="card"><h3>Monthly</h3><p>Full gym access. No long commitment.</p><div class="price">₹ 999</div></div>
+<div class="card hot"><h3>Quarterly</h3><p>Gym access plus a free fitness assessment.</p><div class="price">₹ 2,499</div></div>
+<div class="card"><h3>Yearly</h3><p>Best value, with two personal training sessions.</p><div class="price">₹ 7,999</div></div>
+</section>
+<footer>
+<h2>Visit Iron Gym</h2>
+<p>Add your address, phone number and timings here.</p>
+<p style="margin-top:14px">© 2026 Iron Gym</p>
+</footer>
+<script>
+document.querySelectorAll('.dots button').forEach(function(b){
+b.onclick=function(){document.documentElement.dataset.t=b.dataset.t;document.body.dataset.t=b.dataset.t}});
+document.querySelectorAll('[data-n]').forEach(function(e){
+var n=+e.dataset.n,i=0,s=Math.max(1,Math.ceil(n/60));
+var t=setInterval(function(){i=Math.min(n,i+s);e.textContent=i+(i==n?'+':'');if(i==n)clearInterval(t)},25)});
+</script>
+</body>
+</html>
